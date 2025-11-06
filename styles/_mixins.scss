@@ -1,0 +1,33 @@
+@use 'variables' as v;
+
+@mixin heading($font-weight) {
+    font-weight: $font-weight;
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: 10px;
+
+    @media screen and (min-width: v.$breakpoint-tablet) {
+        font-size: 4rem;
+        letter-spacing: 17.5px;
+    }
+}
+
+@mixin text {
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    letter-spacing: 0rem;
+
+    @media screen and (min-width: v.$breakpoint-tablet) {
+        font-size: 1rem;
+        line-height: 2.15;
+    }
+}
+
+@mixin form-text {
+    font-family: "Josefin Sans", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 2.15;
+    letter-spacing: 0rem;
+}
