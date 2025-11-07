@@ -1,0 +1,140 @@
+@use 'globals' as *;
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Josefin Sans", sans-serif;
+    background-image: $gradient-2;
+}
+
+header {
+    padding: $spacing-400;
+    
+    img {
+        width: 6.25rem;
+    }
+}
+
+.hero {
+    img {
+        width: 100%;
+    }
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    &__text {
+        padding: $spacing-800 $spacing-400 $spacing-400;
+        text-align: center;
+        
+        h1 {
+            @include heading(600);
+            & {
+                color: $gray-900;
+                text-transform: uppercase;
+                margin-bottom: $spacing-200;
+            }
+        }
+        
+        span {
+            @include heading(300);
+            
+            & {
+                color: $pink-400;
+            }
+        }
+        
+        p {
+            @include text;
+            & {
+                color: $pink-400;
+            }
+        }
+    }
+    
+    &__form {
+        padding: 0rem $spacing-400 $spacing-800;
+        position: relative;
+        width: 100%;
+        
+        input {
+            width: 100%;
+            border-radius: 1.75rem;
+            border: 1px solid $pink-400;
+            min-height: 3rem;
+            @include form-text;
+            color: $gray-900;
+            padding-left: $spacing-400;
+            background: transparent;
+            
+            &::placeholder {
+                @include form-text;
+                color: $pink-400;
+                opacity: 0.5;
+                transform: translateY(2px);
+            }
+            
+        }
+        
+        .error {
+            border: 2px solid $red-400;
+        }
+    }
+}
+
+.btn {
+    padding: $spacing-200 $spacing-300;
+    max-height: 3rem;
+    border: none;
+    border-radius: 1.75rem;
+    background-image: $gradient-1;
+    position: absolute;
+    bottom: 5.75rem;
+    right: $spacing-400;
+    transform: translateX(2px);
+    box-shadow: 0 15px 20px rgba(198, 110, 110, 0.25);
+    
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        border-radius: 1.75rem;
+    }
+    
+    &--error::after {
+        opacity: 0.5;
+    }
+}
+
+.error-message {
+    color: $red-400;
+    font-weight: 400;
+    font-size: 0.813rem;
+    line-height: 2.15;
+    letter-spacing: 0rem;
+    padding-left: $spacing-400;
+}
+
+.error-icon {
+    position: absolute;
+    top: 1rem;
+    right: 35%;
+}
+
+.hidden {
+    opacity: 0;
+}

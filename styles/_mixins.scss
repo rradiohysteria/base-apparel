@@ -1,4 +1,4 @@
-@use 'variables' as v;
+@use 'variables' as *;
 
 @mixin heading($font-weight) {
     font-weight: $font-weight;
@@ -6,7 +6,7 @@
     line-height: 1;
     letter-spacing: 10px;
 
-    @media screen and (min-width: v.$breakpoint-tablet) {
+    @media screen and (min-width: $breakpoint-tablet) {
         font-size: 4rem;
         letter-spacing: 17.5px;
     }
@@ -18,7 +18,7 @@
     line-height: 1.55;
     letter-spacing: 0rem;
 
-    @media screen and (min-width: v.$breakpoint-tablet) {
+    @media screen and (min-width: $breakpoint-tablet) {
         font-size: 1rem;
         line-height: 2.15;
     }
